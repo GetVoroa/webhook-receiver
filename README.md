@@ -16,26 +16,24 @@ No dependencies. Node.js 18 or newer.
 
 ## Deploy it
 
-You can run it anywhere that serves HTTPS on a public host name.
+Run it on any host **outside Voroa** that serves HTTPS on a public host name (a VPS, a container platform or
+a serverless function that runs Node.js). A Voroa webhook cannot call a service hosted on Voroa, on its Voroa
+address or on a custom domain, so the receiver must live somewhere else.
 
-**On Voroa:**
-
-1. Fork this repository.
-2. In the Voroa dashboard, create a new **Web Service** from your fork. Start command: `npm start`.
-3. Add a custom domain to the service, for example `hooks.example.com`. A webhook cannot point at an
-   `onvoroa.com` address, so the receiver needs a domain of your own.
-4. Go to **Webhooks** (sidebar, under **Integrations**), add a webhook with the URL
+1. Fork this repository and deploy it on your host. Start command: `npm start`. Say it answers at
+   `https://hooks.example.com`.
+2. In the Voroa dashboard, open **Webhooks** (sidebar, under **Integrations**), add a webhook with the URL
    `https://hooks.example.com/webhook`, and pick the events you want.
-5. Copy the signing secret Voroa shows (it starts with `whsec_`, and is shown once). In the service's
-   environment variables, set `VOROA_WEBHOOK_SECRET` to it and redeploy.
-6. Select **Send test** on the webhook. The event appears in the service logs.
+3. Copy the signing secret Voroa shows (it starts with `whsec_`, and is shown once). Set it as
+   `VOROA_WEBHOOK_SECRET` on your host and restart the receiver.
+4. Select **Send test** on the webhook. The event appears in the receiver's logs.
 
 ## Environment variables
 
 | Name | Value |
 |---|---|
 | `VOROA_WEBHOOK_SECRET` | The signing secret shown when you added the webhook (`whsec_...`) |
-| `PORT` | Set by Voroa. Defaults to 3000 elsewhere |
+| `PORT` | Port to listen on. Most hosts set it; defaults to 3000 |
 
 ## Run it locally
 
